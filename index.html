@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>盐系便签</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon"><img src="assets/icon.png" alt=""></div><div><strong>盐系便签</strong><small>SALT NOTE · DESKTOP</small></div></div>
+      <div class="sidebar-body">
+        <div class="eyebrow">A LITTLE SPACE FOR TODAY</div>
+        <h1>把今天的事，<br><em>轻轻记下来。</em></h1>
+        <p class="intro">选一张喜欢的纸，写下待办。撕下来，让它陪你待在桌面上。</p>
+        <div class="calendar-card"><div class="calendar-art"><span>✦</span><i></i><i></i></div><div><span id="weekday">星期五</span><strong id="today">11 月 27 日</strong><small>今天也要照顾好自己呀</small></div></div>
+        <button class="trash-toggle" id="trashToggle" type="button" aria-label="打开垃圾桶"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 4h6l1 3M6.5 7l.8 13h9.4l.8-13M10 10v7m4-7v7"/></svg><span>垃圾桶<small>完成的便签在这里</small></span><b id="trashCount">0</b></button>
+        <div class="sidebar-bottom"><span class="mini-spark">✿</span><span>小事一件件完成，<br>就已经很棒啦。</span></div>
+      </div>
+    </aside>
+    <main class="workspace">
+      <header class="topbar"><div><span class="overline">MY LITTLE STUDIO</span><h2>写一张新便签 <span>✎</span></h2></div><button class="top-quote" id="quoteButton" type="button" title="点击换一句" aria-label="换一句诗句或名言"><span id="quoteText">行到水穷处，坐看云起时。</span><span class="quote-next" aria-hidden="true">↻</span></button></header>
+      <div class="workspace-grid">
+        <section class="editor-column">
+          <div class="section-heading"><div><span class="section-number">01</span><strong>挑一张纸</strong></div><span>今天想用哪一种心情？</span></div>
+          <div class="color-picker" id="colorPicker">
+            <button class="color-option selected" data-color="cream" aria-label="奶盐白便签"><span class="swatch cream"><i>✦</i></span><span>奶盐白</span></button>
+            <button class="color-option" data-color="peach" aria-label="蜜桃粉便签"><span class="swatch peach"><i>♡</i></span><span>蜜桃粉</span></button>
+            <button class="color-option" data-color="sage" aria-label="薄荷绿便签"><span class="swatch sage"><i>✿</i></span><span>薄荷绿</span></button>
+            <button class="color-option" data-color="blue" aria-label="海盐蓝便签"><span class="swatch blue"><i>☁</i></span><span>海盐蓝</span></button>
+            <button class="color-option custom-option" id="customizeButton" type="button" aria-label="自定义便签纸张"><span class="swatch custom"><i>＋</i></span><span>自定义</span></button>
+          </div>
+          <div class="section-heading write-heading"><div><span class="section-number">02</span><strong>写下今天</strong></div><span>想到什么，就写什么</span></div>
+          <div class="paper-wrap"><div class="tape"></div><div class="paper cream" id="editorPaper"><div class="paper-top"><span>TO DO · TODAY</span><span>✳</span></div><input id="noteTitle" maxlength="80" placeholder="给这张便签取个名字…" aria-label="便签标题"><div class="draft-progress" id="draftProgress">0 / 0 已完成</div><div class="draft-tasks" id="draftTasks"></div><button class="add-task" id="addDraftTask">＋ 添加一项待办</button><div class="paper-footer"><span id="paperDate"></span><span>made with ♡</span></div></div></div>
+          <div class="editor-actions"><button class="tear-button" id="tearButton"><span>✂</span> 撕下便签 <b>↗</b></button><span>撕下后会变成桌面上的独立窗口</span></div>
+        </section>
+        <section class="drawer-column"><div class="drawer-heading"><div><span class="section-number">03</span><strong id="drawerTitle">我的便签盒</strong></div><span class="count" id="noteCount">0 张</span></div><p class="drawer-subtitle" id="drawerSubtitle">撕下的便签会留在这里，随时可以重新打开。</p><div class="note-list" id="noteList"></div><div class="drawer-foot">✦ 让提醒也变得温柔一点</div></section>
+      </div>
+    </main>
+  </div>
+  <div class="crumple-stage" id="crumpleStage" hidden>
+    <div class="crumple-backdrop" id="stageBackdrop"></div>
+    <div class="crumple-center">
+      <button class="stage-close" id="closeStage" type="button" aria-label="放回便签盒">×</button>
+      <div id="stageNote"></div>
+      <p id="stageHint">点击 3 次或长按便签揉纸</p>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <dialog class="custom-dialog" id="customDialog" aria-labelledby="customTitle">
+    <div class="custom-head"><div><small>MAKE IT YOURS</small><h3 id="customTitle">自定义这张便签</h3></div><button id="closeCustom" type="button" aria-label="关闭">×</button></div>
+    <p class="custom-intro">调整后会立即显示在正在写的便签上，撕下时一并保存。</p>
+    <div class="custom-fields">
+      <div class="custom-field image-field"><label>纸张图片</label><div><input id="paperImageFile" type="file" accept="image/png,image/jpeg,image/webp" hidden><button id="choosePaperImage" type="button">选择本地图片</button><button id="clearPaperImage" type="button">移除</button><small id="paperImageLabel">未选择图片</small></div></div>
+      <div class="custom-field"><label for="paperColor">纸张颜色</label><input id="paperColor" type="color" value="#fff6d9"></div>
+      <div class="custom-field"><label for="paperOpacity">纸张透明度</label><div class="slider-line"><input id="paperOpacity" type="range" min="30" max="100" value="100"><span id="paperOpacityValue">100%</span></div></div>
+      <div class="custom-field"><label for="fontFamily">字体</label><select id="fontFamily"><option value="default">默认 · 微软雅黑</option><option value="kaiti">楷体</option><option value="songti">宋体</option><option value="dengxian">等线</option><option value="mono">等宽字体</option></select></div>
+      <div class="custom-field"><label for="fontColor">字体颜色</label><input id="fontColor" type="color" value="#596355"></div>
+    </div>
+    <div class="custom-actions"><button id="resetCustom" type="button">恢复默认</button><button id="doneCustom" type="button">完成设置</button></div>
+  </dialog>
+  <script src="todo.js"></script><script src="paper.js"></script><script src="renderer.js"></script>
+</body>
+</html>

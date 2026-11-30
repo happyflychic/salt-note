@@ -1,0 +1,22 @@
+{
+  "name": "salt-note",
+  "version": "1.0.0",
+  "private": true,
+  "description": "可撕下放在桌面的盐系便签",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "31.7.7",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "com.local.saltnote",
+    "productName": "盐系便签",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "index.html", "note.html", "renderer.js", "note.js", "todo.js", "paper.js", "styles.css", "note.css", "assets/icon.png", "package.json"],
+    "win": { "target": ["portable"], "icon": "assets/icon.ico" }
+  }
+}
