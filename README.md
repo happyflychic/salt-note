@@ -8,10 +8,10 @@
 
 ## 运行
 
-双击 `启动盐系便签.cmd`，或直接双击 `runtime/盐系便签.exe`。移动软件时请连同整个 `runtime` 文件夹一起移动。
+下载仓库源码后，运行 `pnpm install`、`pnpm start` 启动开发版。
 
-开发时可运行 `pnpm install`、`pnpm start`。
+Windows 免安装版请从 [Releases](https://github.com/happyflychic/salt-note/releases) 下载 ZIP，解压整个文件夹后双击其中的 `盐系便签.exe`。不要只移动 EXE，运行依赖需要与它放在同一文件夹。
 
 ## 打包 Windows 程序
 
-运行 `pnpm pack`，在 `dist` 中获取便携版 exe。
+运行 `pnpm pack`，在 `dist` 中获取便携版 exe。仓库仅保存源码，运行环境和个人便签数据不会上传。
